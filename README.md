@@ -49,6 +49,12 @@ Panel · Órdenes de trabajo · Ventas de mostrador · Turnos · **Menú digital
   - Avisos de documentación por vencer, pedidos para aprobar y tareas vencidas.
 - Todo lo del sistema base: flujo de la orden con diagnóstico y fotos, mecánico sin precios, presupuesto, cobro con adicionales y descuentos, condición frente a ARCA y alta completa del cliente, inventario con equivalencias y trazabilidad, compras, caja, seguridad e higiene, reportes, roles, claves y respaldo.
 
+## V27.46 · cobros, legales de la web y venta fraccionada (30/11/2026)
+- **Vender fraccionado:** botones ¼ ½ ¾ junto a la cantidad en Ventas de mostrador (aceite suelto, cable por metro…).
+- **Aviso de transferencias:** cuando una venta o cobro entra por transferencia o QR, el sistema confirma **por voz** y con **notificación** que la plata ya impactó (botón «💸 Cobros» con el historial, voz y notificaciones activables y «Simular transferencia»). En la demo la acreditación es simulada; en el sistema del cliente se conecta con su cuenta de Mercado Pago u otra billetera.
+- **Pie de la web:** razón social, CUIT, condición frente al IVA, domicilio y contacto, con el **QR de Data Fiscal (F. 960/D de ARCA)** y el **botón de arrepentimiento** (Res. 424/2020): sin registrarse, entrega un código de identificación al instante y el pedido aparece en «💸 Cobros → Arrepentimientos». Los datos fiscales son de ejemplo.
+- Módulo común en `tools/vb_comercio.js` con la configuración `tools/vb_comercio_cfg.js`; se aplica con `python3 tools/vb_comercio.py index.html` (incluido en el armado).
+
 ## V27.45 · estética Vincular Business (29/11/2026)
 - **Barra lateral** con las mismas secciones que el resto de las demos: Taller · Ventas y caja · Repuestos y stock · Clientes y fidelidad · Menú y web · Equipo · Sistema.
 - **«¿Qué querés hacer?»** arriba del Panel: Nueva orden, Vender, Vehículos en taller, Turnos, Caja, Clientes y vehículos, Repuestos y Pedidos del menú.
