@@ -49,6 +49,12 @@ Panel · Órdenes de trabajo · Ventas de mostrador · Turnos · **Menú digital
   - Avisos de documentación por vencer, pedidos para aprobar y tareas vencidas.
 - Todo lo del sistema base: flujo de la orden con diagnóstico y fotos, mecánico sin precios, presupuesto, cobro con adicionales y descuentos, condición frente a ARCA y alta completa del cliente, inventario con equivalencias y trazabilidad, compras, caja, seguridad e higiene, reportes, roles, claves y respaldo.
 
+## V27.45 · estética Vincular Business (29/11/2026)
+- **Barra lateral** con las mismas secciones que el resto de las demos: Taller · Ventas y caja · Repuestos y stock · Clientes y fidelidad · Menú y web · Equipo · Sistema.
+- **«¿Qué querés hacer?»** arriba del Panel: Nueva orden, Vender, Vehículos en taller, Turnos, Caja, Clientes y vehículos, Repuestos y Pedidos del menú.
+- **Datos completos:** los cobros de hoy coinciden con la caja y hay un mes de **turnos de caja cerrados** con el arqueo de cada caja y sus diferencias.
+- Capa en `tools/vb_nuevo.js` (se inyecta con `tools/vb_nuevo.py`, paso incluido en `tools/build.sh`).
+
 ## Diseño Sistema VB (esqueleto V27.2, sección 7)
 Capa de diseño común a los dos sistemas (`tools/vb_ux.js`). No quita funciones: reordena y agrega.
 - **Barra lateral por secciones plegables:** Operación del taller · Logística e inventario · Clientes y fidelidad · Equipo · Sistema. Arriba van los botones principales **Vender [F1]** y **Nueva orden [F2]**, y en la barra se ven los avisos (órdenes, stock bajo en amarillo, pedidos y tareas).
