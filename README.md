@@ -186,3 +186,7 @@ Desarrollado por **VINCULAR BUSINESS** · (387) 4484132 · vincularbusiness@gmai
 ## V27.60 · Rediseño de pantallas (01/12/2026)
 - Mismo rediseño que Almacén RAVE: en el celular las tablas pasan a tarjetas (de 13 pantallas con tablas cortadas a 1), ayudas plegadas y diseño profesional en computadora. Las funciones del taller no cambian.
 - Se agrega con `python3 tools/vb_diseno.py index.html`.
+
+## Apariencia (01/12/2026)
+- El botón de tema de arriba abre **Apariencia**: Claro / Oscuro / Sistema con interruptores y **Tamaño de letra** Pequeña / Mediana / Grande, como en el resto del Sistema VB. Se guarda en cada equipo.
+- Se agrega con `python3 tools/vb_apariencia.py index.html`.
