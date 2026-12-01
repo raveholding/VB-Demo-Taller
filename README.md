@@ -182,3 +182,7 @@ Desarrollado por **VINCULAR BUSINESS** · (387) 4484132 · vincularbusiness@gmai
 
 ## V27.49 · Productos sin foto con ícono
 - En Vender, los productos que no tienen foto muestran un **ícono del producto sobre un color suave** (🧉 yerba, 🍷 vino, ⌚ reloj, 🧢 gorra…) en lugar del carrito gris. Si no hay ícono para ese producto, va la inicial. Es sólo visual: no cambia los datos.
+
+## V27.60 · Rediseño de pantallas (01/12/2026)
+- Mismo rediseño que Almacén RAVE: en el celular las tablas pasan a tarjetas (de 13 pantallas con tablas cortadas a 1), ayudas plegadas y diseño profesional en computadora. Las funciones del taller no cambian.
+- Se agrega con `python3 tools/vb_diseno.py index.html`.
