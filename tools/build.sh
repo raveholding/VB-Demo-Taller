@@ -12,3 +12,4 @@ python3 "$D/vb_nuevo.py" index.html
 python3 "$D/vb_comercio.py" index.html
 python3 "$D/pwa.py" . "Tu Taller Car Center · Sistema VB" "Car Center" "$D/logo_demo.svg"
 python3 "$D/vb_guia.py" taller index.html
+python3 "$D/vb_facturador.py" index.html

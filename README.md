@@ -190,3 +190,8 @@ Desarrollado por **VINCULAR BUSINESS** · (387) 4484132 · vincularbusiness@gmai
 ## Apariencia (01/12/2026)
 - El botón de tema de arriba abre **Apariencia**: Claro / Oscuro / Sistema con interruptores y **Tamaño de letra** Pequeña / Mediana / Grande, como en el resto del Sistema VB. Se guarda en cada equipo.
 - Se agrega con `python3 tools/vb_apariencia.py index.html`.
+
+## Facturador del Sistema VB (02/12/2026)
+- Ventas de mostrador con el mismo facturador que Almacén RAVE: atajos **F1–F12** (Efectivo, Transferencia, Tarjeta, IVA sí/no, producto nuevo, descuento, borrar operación, cliente, cantidad, quitar renglón, buscar y **F12 cobrar**), buscador con lector de códigos (Enter agrega), «⚡ Más vendidos» y tarjetas de repuestos. El ticket del taller (IVA, descuentos por renglón, producto nuevo, cliente y condición ARCA) sigue igual, a la derecha.
+- En el celular, barra inferior con el total y «Cobrar» para seguir vendiendo si se corta la luz de la PC.
+- Se agrega con `python3 tools/vb_facturador.py index.html`.
