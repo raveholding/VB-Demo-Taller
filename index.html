@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script id="vb-skin-js">try{if(!localStorage.getItem('vb.theme'))localStorage.setItem('vb.theme','dark');}catch(e){}</script>
+<script id="vb-skin-js">try{if(!localStorage.getItem('vbf.luz.v1')){localStorage.setItem('vb.theme','light');localStorage.setItem('vbf.luz.v1','1')}}catch(e){}</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -171,7 +171,7 @@ tr.off td{opacity:.5}
 .vbl-card .users{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
 @media (max-width:1023px){.vbl-on{grid-template-columns:1fr}.vbl-show{display:none!important}}
 </style>
-</head>
+<style id="vbf-luz-login">html body .vbl-on{background:#F6F4EF!important}html body .vbl-card{background:#fff!important;border-color:#E4DED2!important;color:#1d1a16!important;box-shadow:0 18px 50px rgba(60,40,10,.12)!important}html body .vbl-show{background:radial-gradient(900px 600px at 70% 20%,color-mix(in srgb,var(--vbl-acc) 22%,transparent),transparent 60%),radial-gradient(700px 500px at 20% 90%,color-mix(in srgb,var(--vbl-acc) 10%,transparent),transparent 60%),linear-gradient(160deg,#FFF7EE,#F6F4EF 60%)!important}html body .vbl-sw{color:#1d1a16!important}html body .vbl-sw h2{color:#1d1a16!important}html body .vbl-sw>p{color:#5b564d!important}html body .vbl-k{background:rgba(255,255,255,.85)!important;border-color:#E4DED2!important}html body .vbl-k small{color:#6b645b!important}html body .vbl-k b{color:#1d1a16!important}html body .vbl-foot{color:#6b645b!important}html body .vbl-foot b{color:#1d1a16!important}html body .vbl-foot a{border-color:#E4DED2!important;color:#6b645b!important}html body .vbl-card .ubtn{background:#fff!important;border-color:#E4DED2!important;color:#1d1a16!important}</style></head>
 <body>
 <div id="login"></div>
 <div id="app" hidden>
@@ -2139,7 +2139,7 @@ html[data-theme=dark] .mut,html[data-theme=dark] label{color:var(--mut)}
 /* ---------- tema claro / oscuro / automático ---------- */
 const THEMES=[['auto','🌓','Automático'],['light','☀️','Claro'],['dark','🌙','Oscuro']];
 function themePref(){try{return localStorage.getItem('vb.theme')||'auto'}catch(e){return 'auto'}}
-function themeApply(){const p=themePref();const dark=p==='dark'||(p==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if($('#pub')){document.documentElement.removeAttribute('data-theme');return}document.documentElement.setAttribute('data-theme',dark?'dark':'light')}
+function themeApply(){const p=themePref();const dark=p==='dark'||(p==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if($('#pub')){document.documentElement.setAttribute('data-theme','light');return}document.documentElement.setAttribute('data-theme',dark?'dark':'light')}
 themeApply();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themeApply)}catch(e){}
 ACT.uxtheme=()=>{const i=THEMES.findIndex(t=>t[0]===themePref());const n=THEMES[(i+1)%THEMES.length];try{localStorage.setItem('vb.theme',n[0])}catch(e){}themeApply();uxTop();toast('Tema: '+n[2])};
 
@@ -2291,7 +2291,7 @@ vbBlock=function(){return '<div class="vb" role="contentinfo" aria-label="Crédi
  '<div class="vbb"><a class="w" href="https://wa.me/'+VBTEL+'?text='+encodeURIComponent(VBMSG)+'" target="_blank" rel="noopener">💬 WhatsApp</a><a class="t" href="tel:+'+VBTEL+'">📞 Llamar</a><a class="t" style="background:#5b5fc7" href="'+VBWEB+'" target="_blank" rel="noopener">🌐 Página web</a><a class="m" href="mailto:vincularbusiness@gmail.com?subject='+encodeURIComponent('Sistema VB · '+DB.cfg.nombre)+'">✉️ Correo</a></div>'+
  '<div class="vbl">Celular (387) 4484132 · www.vincularbusiness.com.ar · vincularbusiness@gmail.com</div></div>'};
 /* el menú público siempre en claro (lo usan los clientes) */
-const _renderMenuUX=renderMenu;renderMenu=function(){document.documentElement.removeAttribute('data-theme');_renderMenuUX()};
+const _renderMenuUX=renderMenu;renderMenu=function(){document.documentElement.setAttribute('data-theme','light');_renderMenuUX()};
 /* hora de apertura del turno para medir su duración */
 const _cajaabrirUX=ACT.cajaabrir;ACT.cajaabrir=d=>{_cajaabrirUX(d);if(DB.turno&&DB.turno.abierto&&!DB.turno.t0){DB.turno.t0=Date.now();save();renderView()}};
 
