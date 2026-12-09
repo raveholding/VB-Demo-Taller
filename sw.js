@@ -1,5 +1,5 @@
 /* Sistema VB · funcionamiento sin conexión (red primero, copia guardada si no hay internet) */
-const VERSION='v2768-202612061827';const C='vb-app--luz'+VERSION;
+const VERSION='v2768-202612061827';const C='vb-app--luz-vbl'+VERSION;
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('vb-app-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
