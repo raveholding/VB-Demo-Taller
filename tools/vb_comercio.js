@@ -1697,7 +1697,7 @@ W.VBCOM={arrOpen:()=>arrOpen(document),legalMount};
 
 /* ---------- 3) aviso de transferencias acreditadas (sólo en el panel) ---------- */
 const T=C.cobros||{};
-const opt=Object.assign({voz:true,notif:false,bill:T.billetera||'Mercado Pago'},LS.get(K_OPT,{}));
+const opt=Object.assign({voz:true,notif:false,bill:'Todas'},LS.get(K_OPT,{}));
 const saveOpt=()=>LS.set(K_OPT,opt);
 const TR_RE=/transf|mercado ?pago|\bmp\b|\bqr\b|billetera|cvu|alias|ual[aá]|naranja|cuenta ?dni|modo/i;
 const PAN_CSS=`
@@ -1741,13 +1741,16 @@ function toast(html,cls,ms){let box=document.getElementById('vbc-toasts');if(!bo
  const t=document.createElement('div');t.className='vbc-t '+(cls||'');t.innerHTML=html+'<button type="button" aria-label="Cerrar">✕</button>';t.querySelector('button').onclick=()=>t.remove();box.appendChild(t);setTimeout(()=>t.remove(),ms||9000);return t;}
 function notify(){}
 function speakMoney(n){n=Math.round(+n||0);return n.toLocaleString('es-AR')+' pesos';}
-function credit(it){it.estado='acreditada';it.okTs=Date.now();it.op=it.op||((opt.bill||'MP').replace(/[^A-Z]/g,'').slice(0,2)||'OP')+'-'+String(Date.now()).slice(-10);saveTr();panPaint();
+/* 30/12/2026 · más de una billetera o banco: las cuentas cargadas en el sistema (Configuración → Billeteras y bancos) */
+function cuentas(){let L=[];try{if(typeof S==='object'&&S&&S.cfg&&Array.isArray(S.cfg.payAcc))L=S.cfg.payAcc.filter(a=>a&&a.active!==false&&a.name).map(a=>a.name);}catch(e){}return L.length?L:['Mercado Pago','Ualá','Naranja X','Cuenta DNI','MODO','Banco'];}
+function billDe(it){try{if(it.ref&&typeof S==='object'&&S&&S.sales){const v=S.sales.find(x=>String(x.n)===String(it.ref));const p=v&&(v.pays||[]).find(x=>x.accN);if(p)return p.accN;}}catch(e){}if(opt.bill&&opt.bill!=='Todas')return opt.bill;const L=cuentas();return L[Math.floor(Math.random()*L.length)];}
+function credit(it){it.bill=it.bill||billDe(it);it.estado='acreditada';it.okTs=Date.now();it.op=it.op||((it.bill||'MP').replace(/[^A-Z]/g,'').slice(0,2)||'OP')+'-'+String(Date.now()).slice(-10);saveTr();panPaint();
  const who=it.de&&!/consumidor|mostrador|an[oó]nimo|cliente final/i.test(it.de)?' de '+it.de:'';
- toast('<span class="ic">✅</span><div><b>Transferencia aprobada · ya impactó</b><span class="m">'+esc(pesos(it.monto))+'</span><div>'+(it.de?esc(it.de)+' · ':'')+esc(opt.bill)+(it.ref?' · '+esc(it.ref):'')+'</div></div>','',11000);
- chime();setTimeout(()=>say('Transferencia aprobada. Entraron '+speakMoney(it.monto)+who+'. Ya impactó en '+opt.bill+'.'),380);
- notify('✅ Transferencia aprobada · '+pesos(it.monto),(it.de?it.de+' · ':'')+'ya impactó en '+opt.bill+(it.ref?' · '+it.ref:''));}
+ toast('<span class="ic">✅</span><div><b>Transferencia aprobada · ya impactó</b><span class="m">'+esc(pesos(it.monto))+'</span><div>'+(it.de?esc(it.de)+' · ':'')+esc(it.bill)+(it.ref?' · '+esc(it.ref):'')+'</div></div>','',11000);
+ chime();setTimeout(()=>say('Transferencia aprobada. Entraron '+speakMoney(it.monto)+who+'. Ya impactó en '+it.bill+'.'),380);
+ notify('✅ Transferencia aprobada · '+pesos(it.monto),(it.de?it.de+' · ':'')+'ya impactó en '+it.bill+(it.ref?' · '+it.ref:''));}
 function track(it){if(!it||!(+it.monto>0))return;if(TRS.some(x=>x.id===it.id))return;it.estado='verificando';it.ts=it.ts||Date.now();TRS.unshift(it);saveTr();panPaint();
- toast('<span class="ic">⏳</span><div><b>Verificando transferencia…</b><span class="m">'+esc(pesos(it.monto))+'</span><div>'+(it.de?esc(it.de)+' · ':'')+'consultando '+esc(opt.bill)+'</div></div>','wait',4200);
+ toast('<span class="ic">⏳</span><div><b>Verificando transferencia…</b><span class="m">'+esc(pesos(it.monto))+'</span><div>'+(it.de?esc(it.de)+' · ':'')+'consultando '+esc(it.bill=it.bill||billDe(it))+'</div></div>','wait',4200);
  setTimeout(()=>credit(it),3800+Math.random()*2600);}
 function scanList(){try{return (T.source&&T.source())||[];}catch(e){return [];}}
 function poll(){if(!T.source)return;const L2=scanList();if(!base){L2.forEach(x=>seen.add(x.id));base=true;return;}
@@ -1765,17 +1768,17 @@ let tab='tr';
 function panPaint(){const p=document.getElementById('vbc-pan');const fab=document.getElementById('vbc-fab');if(fab){const n=TRS.filter(x=>x.estado==='acreditada'&&x.okTs>Date.now()-864e5).length;fab.querySelector('.b').textContent=n||'';}
  if(!p||!p.classList.contains('on'))return;const lst=p.querySelector('.lst');p.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
  const hm=ts=>new Date(ts).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
- if(tab==='tr'){lst.innerHTML=TRS.length?TRS.map(x=>'<div class="it"><span class="ic">'+(x.estado==='acreditada'?'✅':'⏳')+'</span><div class="s"><div class="m">'+esc(pesos(x.monto))+'</div><div>'+esc([x.de,x.ref].filter(Boolean).join(' · ')||'Transferencia')+'</div><div class="mut">'+hm(x.okTs||x.ts)+' · '+esc(opt.bill)+(x.op?' · op. '+esc(x.op):'')+'</div></div><span class="pill '+(x.estado==='acreditada'?'ok':'wait')+'">'+(x.estado==='acreditada'?'Acreditada':'Verificando')+'</span></div>').join(''):'<div class="empty">Todavía no entraron transferencias.<br>Cobrá una venta con <b>transferencia</b> o <b>QR</b>, o tocá «Simular transferencia».</div>';}
+ if(tab==='tr'){lst.innerHTML=TRS.length?TRS.map(x=>'<div class="it"><span class="ic">'+(x.estado==='acreditada'?'✅':'⏳')+'</span><div class="s"><div class="m">'+esc(pesos(x.monto))+'</div><div>'+esc([x.de,x.ref].filter(Boolean).join(' · ')||'Transferencia')+'</div><div class="mut">'+hm(x.okTs||x.ts)+' · '+esc(x.bill||opt.bill)+(x.op?' · op. '+esc(x.op):'')+'</div></div><span class="pill '+(x.estado==='acreditada'?'ok':'wait')+'">'+(x.estado==='acreditada'?'Acreditada':'Verificando')+'</span></div>').join(''):'<div class="empty">Todavía no entraron transferencias.<br>Cobrá una venta con <b>transferencia</b> o <b>QR</b>, o tocá «Simular transferencia».</div>';}
  else{const A=LS.get(K_ARR,[]);const nx={'Recibido':'Código enviado','Código enviado':'Resuelto'};
   lst.innerHTML=A.length?A.map((x,i)=>'<div class="it"><span class="ic">↩️</span><div class="s"><b>'+esc(x.code)+'</b><div>'+esc(x.nombre)+' · '+esc(x.contacto)+'</div><div class="mut">'+hm(x.ts)+(x.pedido?' · pedido '+esc(x.pedido):'')+' · compra '+esc(String(x.fecha).split('-').reverse().join('/'))+(x.dias>10?' · fuera de plazo':'')+'</div>'+(x.motivo?'<div class="mut">'+esc(x.motivo)+'</div>':'')+'</div><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><span class="pill '+(x.estado==='Resuelto'?'ok':x.estado==='Recibido'?'new':'wait')+'">'+esc(x.estado)+'</span>'+(nx[x.estado]?'<button type="button" data-arrnx="'+i+'">'+(x.estado==='Recibido'?'Marcar código enviado':'Marcar resuelto')+'</button>':'')+'</div></div>').join(''):'<div class="empty">No hay pedidos de arrepentimiento.<br>Se cargan desde el botón del pie de la tienda.</div>';}}
-function panOpen(on){const p=document.getElementById('vbc-pan');p.classList.toggle('on',on);if(on)panPaint();}
+function panOpen(on){const p=document.getElementById('vbc-pan');p.classList.toggle('on',on);if(on){const b=p.querySelector('[data-o=bill]');if(b)b.innerHTML=['Todas'].concat(cuentas()).map(x=>'<option'+(x===opt.bill?' selected':'')+'>'+esc(x)+'</option>').join('');panPaint();}}
 function panBuild(){if(document.getElementById('vbc-fab'))return;panCss();
  const fab=document.createElement('button');fab.id='vbc-fab';fab.type='button';fab.setAttribute('aria-label','Cobros por transferencia y avisos');fab.innerHTML='💸 <span class="t">Cobros</span><span class="b"></span>';document.body.appendChild(fab);
  const p=document.createElement('section');p.id='vbc-pan';p.setAttribute('aria-label','Cobros por transferencia');
  p.innerHTML='<header><h3>💸 Transferencias y avisos</h3><div class="mut">Te avisamos por voz apenas la plata impacta. No hace falta revisar la billetera.</div><div class="tabs"><button type="button" data-t="tr">Transferencias</button><button type="button" data-t="arr">Arrepentimientos</button></div></header>'
-  +'<div class="opts"><label><input type="checkbox" data-o="voz"'+(opt.voz?' checked':'')+'> 🔊 Avisar por voz</label><label>Billetera <select data-o="bill">'+['Mercado Pago','Ualá','Naranja X','Cuenta DNI','MODO','Banco'].map(b=>'<option'+(b===opt.bill?' selected':'')+'>'+b+'</option>').join('')+'</select></label></div>'
+  +'<div class="opts"><label><input type="checkbox" data-o="voz"'+(opt.voz?' checked':'')+'> 🔊 Avisar por voz</label><label>Billetera <select data-o="bill">'+['Todas'].concat(cuentas()).map(b=>'<option'+(b===opt.bill?' selected':'')+'>'+b+'</option>').join('')+'</select></label></div>'
   +'<div class="lst"></div><footer><button type="button" class="pri" data-sim="1">Simular transferencia</button><button type="button" data-x="1">Cerrar</button></footer>'
-  +'<p class="mut" style="margin:0;padding:0 14px 10px">'+(C.demo!==false?'Demo: la acreditación se simula. En tu sistema se conecta con tu cuenta de '+esc(opt.bill)+' y avisa sólo cuando el dinero está acreditado.':'')+'</p>';
+  +'<p class="mut" style="margin:0;padding:0 14px 10px">'+(C.demo!==false?'Demo: la acreditación se simula. En tu sistema se conecta con tus billeteras y bancos y avisa sólo cuando el dinero está acreditado.':'')+'</p>';
  document.body.appendChild(p);
  fab.onclick=()=>panOpen(!p.classList.contains('on'));
  p.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-x]'))return panOpen(false);const tb=t.closest('[data-t]');if(tb){tab=tb.dataset.t;panPaint();return;}
